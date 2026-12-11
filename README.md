@@ -7,7 +7,7 @@
     <a href="https://twitter.com/lesstocss"><img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/lesstocss.svg?style=flat-square" style="max-width:100%;" /></a>
 </p>
 
-This is a forked version of the Less.js monorepo. The fork adds a few extra scripts to enable running the command line lessc.js with [Deno](https://deno.com/) instead of with Node. None of the scripts from the original p
+This is a forked version of the Less.js monorepo. The fork adds a few extra scripts to enable running the command line lessc.js with [Deno](https://deno.com/) instead of with Node. None of the scripts from the main project are modified.
 
 With Deno it is possible to compile the lessc script in to one single native executable:
 
