@@ -1,5 +1,5 @@
-import * as Mime from "jsr:@geacko/deno-mimetypes"
-import { getCharset } from "jsr:@std/media-types/get-charset";
+import * as Mime from 'jsr:@geacko/deno-mimetypes'
+import { getCharset } from 'jsr:@std/media-types/get-charset';
 
 class SourceMapGeneratorFallback {
     addMapping(){}
@@ -11,12 +11,12 @@ class SourceMapGeneratorFallback {
 
 export default {
     encodeBase64: function encodeBase64(str) {
-		const bytes = new TextEncoder().encode(str);
+        const bytes = new TextEncoder().encode(str);
         return bytes.toBase64();
     },
     mimeLookup: function (filename) {
         try {
-			let mimeMetaData = Mime.lookup(filename);
+            let mimeMetaData = Mime.lookup(filename);
             return mimeMetaData.contentType();
         } catch (e) {
             return 'application/octet-stream';

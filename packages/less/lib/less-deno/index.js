@@ -7,7 +7,7 @@ import PluginLoader from './plugin-loader.js';
 import defaultOptions from '../less/default-options.js';
 import imageSize from './image-size.js';
 
-import pkg from "../../package.json" with { type: "json" };
+import pkg from '../../package.json' with { type: "json" };
 
 const less = createFromEnvironment(environment, [new FileManager(), new UrlFileManager()], pkg.version);
 

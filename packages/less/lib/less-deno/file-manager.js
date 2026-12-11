@@ -1,5 +1,5 @@
 import AbstractFileManager from '../less/environment/abstract-file-manager.js';
-import * as path from "jsr:@std/path";
+import * as path from 'jsr:@std/path';
 
 const FileManager = function() {}
 FileManager.prototype = Object.assign(new AbstractFileManager(), {
@@ -107,13 +107,14 @@ FileManager.prototype = Object.assign(new AbstractFileManager(), {
                             }                            
 
                             const readFileArgs = [fullFilename];
-                            if (!options.rawBuffer) {
-                                readFileArgs.push('utf-8');
-                            }
+                            //if (!options.rawBuffer) {
+                            //    readFileArgs.push('utf-8');
+                            //}
                             if (options.syncImport) {
                                 try {
                                     const data = Deno.readFileSync.apply(this, readFileArgs);
-                                    fulfill({ contents: data, filename: fullFilename});
+                                    const decoder = new TextDecoder();
+                                    fulfill({ contents: decoder.decode(data), filename: fullFilename});
                                 }
                                 catch (e) {
                                     filenamesTried.push(isNodeModule ? npmPrefix + fullFilename : fullFilename);
@@ -121,14 +122,14 @@ FileManager.prototype = Object.assign(new AbstractFileManager(), {
                                 }
                             }
                             else {
-                                readFileArgs.push(function(e, data) {
-                                    if (e) {
-                                        filenamesTried.push(isNodeModule ? npmPrefix + fullFilename : fullFilename);
-                                        return tryPrefix(j + 1);
-                                    }   
-                                    fulfill({ contents: data, filename: fullFilename});
+                                Deno.readFile.apply(this, readFileArgs).then(function(data) {
+                                    const decoder = new TextDecoder();
+                                    fulfill({ contents: decoder.decode(data), filename: fullFilename});
+                                }, 
+                                function(e) {
+                                    filenamesTried.push(isNodeModule ? npmPrefix + fullFilename : fullFilename);
+                                    return tryPrefix(j + 1);
                                 });
-                                Deno.readFile.apply(this, readFileArgs);
                             }
 
                         }

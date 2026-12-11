@@ -7,7 +7,15 @@
     <a href="https://twitter.com/lesstocss"><img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/lesstocss.svg?style=flat-square" style="max-width:100%;" /></a>
 </p>
 
-This is the Less.js monorepo.
+This is a forked version of the Less.js monorepo. The fork adds a few extra scripts to enable running the command line lessc.js with [Deno](https://deno.com/) instead of with Node. None of the scripts from the original p
+
+With Deno it is possible to compile the lessc script in to one single native executable:
+
+```
+deno compile --allow-env --allow-read --allow-net ./packages/less/deno/lessc.js
+```
+
+However, the resulting executable turns out to have a size of almost 400MB.
 
 ## More information
 

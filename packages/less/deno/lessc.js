@@ -1,12 +1,11 @@
 /* eslint indent: [2, 2, {"SwitchCase": 1}] */
 
-import * as path from "jsr:@std/path";
-import * as errno from "jsr:@lookinglass/deno-errno";
+import * as path from 'jsr:@std/path';
+import * as errno from 'jsr:@lookinglass/deno-errno';
 
 import * as utils from '../lib/less/utils.js';
 import * as Constants from '../lib/less/constants.js';
 import less from '../lib/less-deno/index.js';
-
 
 
 var pluginManager = new less.PluginManager(less);
@@ -252,7 +251,7 @@ function render() {
         depends += ''.concat(result.imports[i], ' ');
       }
 
-      console.log(depends);
+      console.log('lessc.js', depends);
     }
   };
 
@@ -315,25 +314,25 @@ function render() {
   };
 
   if (input != '-') {
-	try {
-		const decoder = new TextDecoder("utf-8");
-		const data = Deno.readFileSync(input);
-		parseLessFile(false, decoder.decode(data));
-	} catch (error) {
-		parseLessFile(error, null);
-	}
+    try {
+      const decoder = new TextDecoder('utf-8');
+      const data = Deno.readFileSync(input);
+      parseLessFile(false, decoder.decode(data));
+    } catch (error) {
+      parseLessFile(error, null);
+    }
   } else {
 	
-	const decoder = new TextDecoder("utf-8");
-	const buf = new Uint8Array(1024);
+    const decoder = new TextDecoder('utf-8');
+    const buf = new Uint8Array(1024);
 	
-	let bytesRead = Deno.stdin.readSync(buf);
+    let bytesRead = Deno.stdin.readSync(buf);
 	
-	let textInput = "";
-	while (bytesRead !== null) {
-		textInput += decoder.decode(buf.subarray(0, bytesRead));
-		bytesRead = Deno.stdin.readSync(buf);
-	}
+    let textInput = '';
+    while (bytesRead !== null) {
+      textInput += decoder.decode(buf.subarray(0, bytesRead));
+      bytesRead = Deno.stdin.readSync(buf);
+    }
 	
     parseLessFile(false, textInput);
   }
@@ -470,7 +469,7 @@ function processPluginQueue() {
         if (checkArgFunc(arg, match[2])) {
           // ; supported on windows.
           // : supported on windows and linux, excluding a drive letter like C:\ so C:\file:D:\file parses to 2
-          options.paths = match[2].split(os.type().match(/Windows/) ? /:(?!\\)|;/ : ':').map(function (p) {
+          options.paths = match[2].split(Deno.build.os.match(/windows/) ? /:(?!\\)|;/ : ':').map(function (p) {
             if (p) {
               return path.resolve(process.cwd(), p);
             }

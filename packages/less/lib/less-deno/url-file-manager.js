@@ -17,34 +17,43 @@ UrlFileManager.prototype = Object.assign(new AbstractFileManager(), {
     },
 
     loadFile(filename, currentDirectory, options, environment) {
-        return new Promise(async (fulfill, reject) => {
+        return new Promise((fulfill, reject) => {
 
             let urlStr = isUrlRe.test( filename ) ? filename : url.resolve(currentDirectory, filename);
 
-            const response = await fetch(urlStr);
+			fetch(urlStr).then(function(response) {
+
+	            if (response.ok) {
+	                response.body().then(function(body) {
+		                fulfill({ contents: body || '', filename: urlStr });
+					});
+	                return;
+	            }
+	            
+	            response.text().then(function(errorText) {
+		            if (response.status >= 400 && response.status <= 599) {
+		                const message = response.status === 404
+		                    ? `resource '${urlStr}' was not found\n`
+		                    : `resource '${urlStr}' gave this Error:\n  ${errorMessage || response.statusText || response.status}\n`;
+		                reject({ type: 'File', message : errorText });
+		                return;				
+		            }
+		            if (response.status >= 300) {
+		                reject({ type: 'File', message: `resource '${urlStr}' caused too many redirects` });
+		                return;
+		            }
+		
+		            reject({ type: 'File', message: errorMessage });
+				});
+
+				
+			}, function(err) {
+                reject({ type: 'Net', message : ("" + err) });
+			});
 
 
-			if (response.ok) {
-				const body = await response.body();
-                fulfill({ contents: body || '', filename: urlStr });
-                return;
-			}
 
-			const errorMessage = await response.text();
             
-            if (response.status >= 400 && response.status <= 599) {
-    			const message = response.status === 404
-                        ? `resource '${urlStr}' was not found\n`
-                        : `resource '${urlStr}' gave this Error:\n  ${errorMessage || response.statusText || response.status}\n`;
-                reject({ type: 'File', message });
-                return;				
-			}
-            if (response.status >= 300) {
-                reject({ type: 'File', message: `resource '${urlStr}' caused too many redirects` });
-                return;
-            }
-
-            reject({ type: 'File', message: errorMessage });
 
         });
     }
